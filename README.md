@@ -78,30 +78,7 @@ The preprocessing notebook shows the following assumptions and outputs:
 - Shapely
 - tqdm
 
-## Project Structure
 
-```text
-post-disaster-building-damage-classification/
-│── notebooks/
-│   ├── 01_dataset_preparation_and_balancing.ipynb
-│   ├── 02_cnn_imbalanced.ipynb
-│   ├── 03_cnn_balanced.ipynb
-│   ├── 04_resnet50_imbalanced.ipynb
-│   ├── 05_resnet50_balanced.ipynb
-│   ├── 06_hybrid_cnn_resnet_imbalanced.ipynb
-│   ├── 07_hybrid_cnn_resnet_balanced.ipynb
-│   └── archive/
-│       └── phase2_resnet_workbook.ipynb
-│── docs/
-│   ├── final-report-source.docx
-│   ├── project-report.pdf
-│   ├── workflow-diagram.drawio
-│   ├── workflow-diagram.png
-│   └── workflow-diagram.svg
-│── README.md
-│── requirements.txt
-│── .gitignore
-```
 
 ## How to Run
 
