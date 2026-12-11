@@ -23,13 +23,18 @@ Dataset Statistics
 
 The preprocessing pipeline extracted 7,840 building images across four damage categories.
 
-Damage Category	Original Images	Balanced Images
-No Damage	5,258	646
-Minor Damage	845	646
-Major Damage	1,091	646
-Destroyed	646	646
-Total	7,840	2,584
+MODEL PERFORMANCE COMPARISON
 
+Model                  Dataset       Accuracy   Precision   Recall    Macro F1
+
+CNN                    Imbalanced    70.45%     45.72%      41.06%    38.02%
+CNN                    Balanced      54.04%     61.85%      54.04%    51.26%
+
+ResNet50               Imbalanced    84.78%     76.13%      78.08%    77.03%
+ResNet50               Balanced      70.58%     70.43%      70.58%    70.00%
+
+Hybrid CNN + ResNet50  Imbalanced    84.78%     75.79%      77.92%    76.61%
+Hybrid CNN + ResNet50  Balanced      72.12%     72.33%      72.12%    71.93%
 The balanced dataset was created through random undersampling to ensure equal representation of all four classes.
 
 Model Performance
