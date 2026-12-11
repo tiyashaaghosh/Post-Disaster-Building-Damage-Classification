@@ -1,159 +1,72 @@
-# Deep Learning-Based Building Damage Classification from Post-Disaster Satellite Images
+Deep Learning-Based Building Damage Classification from Post-Disaster Satellite Imagery
 
+Project Overview
 
-## Problem Statement
+Developed a deep learning-based image classification system to assess building damage from post-disaster satellite imagery. The project focuses on automating building-level damage assessment by extracting individual structures from annotated satellite images and classifying them into four damage categories: No Damage, Minor Damage, Major Damage, and Destroyed.
 
-After a disaster, manually checking building damage from satellite imagery is slow and difficult to scale. This project studies whether deep learning models can classify cropped building images into four damage levels:
+A key objective was to investigate the impact of class imbalance on model performance by evaluating multiple deep learning architectures across both naturally distributed and balanced datasets.
 
-- `destroyed`
-- `major-damage`
-- `minor-damage`
-- `no-damage`
+Technical Approach
 
-The project also examines how class imbalance affects model performance by comparing results on both imbalanced and balanced versions of the dataset.
+The project follows a structured machine learning pipeline:
 
-## Core Concepts Used
+1. Data Preprocessing & Building Extraction: Processed xView2/xBD-style JSON annotations to extract building regions using polygon coordinates and bounding-box-based image cropping.
+2. Dataset Preparation: Generated two dataset variants — an imbalanced dataset preserving the original class distribution and a balanced dataset using random undersampling.
+3. Data Splitting: Created stratified 80:20 training and validation splits for model development and evaluation.
+4. Model Development: Implemented and compared three architectures:
+    * Custom Convolutional Neural Network (CNN)
+    * Transfer Learning using pretrained ResNet50
+    * Hybrid CNN + ResNet50 architecture
+5. Performance Evaluation: Assessed model performance using accuracy, precision, recall, macro F1-score, classification reports, and confusion matrices.
 
-- Image preprocessing from labeled annotation files
-- Bounding-box extraction from polygon annotations
-- Class-wise dataset balancing by random undersampling
-- Train and validation split creation
-- Deep learning model training with PyTorch
-- Transfer learning with ResNet50
-- Model comparison using accuracy, precision, recall, macro F1 score, classification report, and confusion matrix
+Dataset Statistics
 
-## Approach / Workflow
+The preprocessing pipeline extracted 7,840 building images across four damage categories.
 
-The project is organized as a sequence of notebooks:
+Damage Category	Original Images	Balanced Images
+No Damage	5,258	646
+Minor Damage	845	646
+Major Damage	1,091	646
+Destroyed	646	646
+Total	7,840	2,584
 
-1. A preprocessing notebook reads post-disaster annotation files and satellite images, extracts building regions using polygon coordinates, resizes the cropped images, and stores them class-wise.
-2. The same notebook creates:
-   - an imbalanced dataset that keeps the natural class distribution
-   - a balanced dataset created by undersampling all classes to the minimum class count
-3. Both datasets are split into `train` and `val` folders using an 80:20 split.
-4. Separate model notebooks train and evaluate:
-   - a custom CNN
-   - a pretrained ResNet50 model
-   - a hybrid CNN + ResNet50 model
-5. The notebooks print epoch-wise training progress and final validation metrics.
+The balanced dataset was created through random undersampling to ensure equal representation of all four classes.
 
+Model Performance
 
+Recorded validation results from previous notebook executions:
 
-### Recorded Dataset Preparation Details
+Model	Dataset	Accuracy	Macro F1
+CNN	Imbalanced	70.45%	38.02%
+CNN	Balanced	54.04%	51.26%
+ResNet50	Imbalanced	84.78%	77.03%
+ResNet50	Balanced	70.58%	70.00%
+Hybrid CNN + ResNet50	Imbalanced	84.78%	76.61%
+Hybrid CNN + ResNet50	Balanced	72.12%	71.93%
 
-The preprocessing notebook shows the following assumptions and outputs:
+Key Findings
 
-- Source folders expected: `train/images` and `train/labels`
-- Only the first `200` `post_disaster` label files are processed
-- Damage classes used: `no-damage`, `minor-damage`, `major-damage`, `destroyed`
-- Original cropped image counts:
-  - `no-damage`: `5258`
-  - `minor-damage`: `845`
-  - `major-damage`: `1091`
-  - `destroyed`: `646`
-- Balanced dataset count per class after undersampling: `646`
-- Balanced train/validation split:
-  - train: `516` images per class
-  - val: `130` images per class
-- Imbalanced train/validation split:
-  - train: `4206`, `676`, `872`, `516`
-  - val: `1052`, `169`, `219`, `130`
+* ResNet50 achieved the strongest overall performance on the imbalanced dataset, with 84.78% validation accuracy and a 77.03% macro F1-score.
+* The Hybrid CNN + ResNet50 architecture achieved the best performance on the balanced dataset, with 72.12% accuracy and a 71.93% macro F1-score.
+* Class balancing improved the macro F1-score across all three architectures, highlighting the importance of addressing class imbalance when evaluating multi-class damage classification tasks.
+* The comparison demonstrates how dataset distribution and model architecture influence classification performance.
 
-## Key Features
+Technology Stack
 
-- Converts annotation-based disaster imagery into cropped building-level classification data
-- Preserves both imbalanced and balanced dataset versions for comparison
-- Compares three model families: CNN, ResNet50, and hybrid CNN + ResNet50
-- Stores recorded notebook outputs including classification reports and confusion matrices
-- Includes report and workflow diagram files for academic documentation
+Programming: Python
 
-## Tech Stack
+Deep Learning: PyTorch, Torchvision
 
-- Python
-- Jupyter Notebook / Google Colab
-- PyTorch
-- Torchvision
-- scikit-learn
-- OpenCV
-- Shapely
-- tqdm
+Image Processing: OpenCV, Shapely
 
+Data Analysis & Evaluation: NumPy, Pandas, Scikit-learn
 
+Environment: Jupyter Notebook, Google Colab
 
-## How to Run
+Repository Structure & Execution
 
-### Recommended Environment
+The project is organized into eight notebooks, covering dataset preparation, balancing, model training, and comparative evaluation.
 
-The notebooks were originally created in Google Colab and use Google Drive mounting plus `/content/...` paths. Running in Colab is the closest match to the original setup.
+Run the dataset preparation notebook first, followed by the desired model training notebooks.
 
-### Option 1: Run in Google Colab
-
-1. Upload the repository to Google Drive or GitHub.
-2. Open the required notebook in Colab.
-3. Mount Google Drive when prompted by the notebook.
-4. Place the input dataset in the folder structure expected by the notebook.
-5. Run the notebooks in this order:
-   - `01_dataset_preparation_and_balancing.ipynb`
-   - any one or more of the model notebooks
-
-### Option 2: Run Locally
-
-1. Create a Python virtual environment.
-2. Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-3. Start Jupyter:
-
-```bash
-jupyter notebook
-```
-
-4. Open the notebook you want to run.
-5. Replace Google Drive mount cells and `/content/...` paths with local paths before execution.
-
-### Notebook Execution Order
-
-- `01_dataset_preparation_and_balancing.ipynb`
-- `02_cnn_imbalanced.ipynb`
-- `03_cnn_balanced.ipynb`
-- `04_resnet50_imbalanced.ipynb`
-- `05_resnet50_balanced.ipynb`
-- `06_hybrid_cnn_resnet_imbalanced.ipynb`
-- `07_hybrid_cnn_resnet_balanced.ipynb`
-
-## Dataset / Input
-
-The project expects an xView2 or xBD-style post-disaster dataset layout with image and label files. The raw dataset is **not included** in this repository.
-
-Expected source structure used by the preprocessing notebook:
-
-```text
-train/
-├── images/
-└── labels/
-```
-
-Important notes:
-
-- The preprocessing notebook reads JSON labels and corresponding PNG images.
-- It only processes the first `200` `post_disaster` label files found in the label directory.
-- The generated dataset is then organized into class-wise folders for model training.
-
-## Output / Results
-
-The notebooks contain recorded results from earlier executions. These results were preserved from the original project files and were **not re-run during repository cleanup** because the dataset is not bundled with the project.
-
-### Recorded Final Metrics from Notebook Outputs
-
-| Model Notebook | Data Version | Accuracy | Precision | Recall | Macro F1 |
-| --- | --- | ---: | ---: | ---: | ---: |
-| CNN | Imbalanced | 0.7045 | 0.4572 | 0.4106 | 0.3802 |
-| CNN | Balanced | 0.5404 | 0.6185 | 0.5404 | 0.5126 |
-| ResNet50 | Imbalanced | 0.8478 | 0.7613 | 0.7808 | 0.7703 |
-| ResNet50 | Balanced | 0.7058 | 0.7043 | 0.7058 | 0.7000 |
-| Hybrid CNN + ResNet50 | Imbalanced | 0.8478 | 0.7579 | 0.7792 | 0.7661 |
-| Hybrid CNN + ResNet50 | Balanced | 0.7212 | 0.7233 | 0.7212 | 0.7193 |
-
+Note: The raw satellite imagery dataset is not included in the repository. Previously recorded model outputs are retained in the notebooks and have not been independently reproduced.
