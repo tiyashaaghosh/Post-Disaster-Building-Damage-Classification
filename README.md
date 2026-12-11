@@ -2,76 +2,166 @@ Deep Learning-Based Building Damage Classification from Post-Disaster Satellite 
 
 Project Overview
 
-Developed a deep learning-based image classification system to assess building damage from post-disaster satellite imagery. The project focuses on automating building-level damage assessment by extracting individual structures from annotated satellite images and classifying them into four damage categories: No Damage, Minor Damage, Major Damage, and Destroyed.
+An image classification project that leverages deep learning to automate building damage assessment using post-disaster satellite imagery.
 
-A key objective was to investigate the impact of class imbalance on model performance by evaluating multiple deep learning architectures across both naturally distributed and balanced datasets.
+The system extracts individual building regions from annotated satellite images and classifies them into four damage categories:
 
-Technical Approach
+* No Damage
+* Minor Damage
+* Major Damage
+* Destroyed
 
-The project follows a structured machine learning pipeline:
+The project investigates how different deep learning architectures perform under varying dataset distributions, with particular emphasis on the impact of class imbalance.
 
-1. Data Preprocessing & Building Extraction: Processed xView2/xBD-style JSON annotations to extract building regions using polygon coordinates and bounding-box-based image cropping.
-2. Dataset Preparation: Generated two dataset variants — an imbalanced dataset preserving the original class distribution and a balanced dataset using random undersampling.
-3. Data Splitting: Created stratified 80:20 training and validation splits for model development and evaluation.
-4. Model Development: Implemented and compared three architectures:
-    * Custom Convolutional Neural Network (CNN)
-    * Transfer Learning using pretrained ResNet50
-    * Hybrid CNN + ResNet50 architecture
-5. Performance Evaluation: Assessed model performance using accuracy, precision, recall, macro F1-score, classification reports, and confusion matrices.
+Objectives
 
-Dataset Statistics
+* Automate building-level damage classification using satellite imagery.
+* Transform polygon-based annotations into individual building image samples.
+* Investigate the effects of class imbalance on classification performance.
+* Compare conventional CNNs, transfer learning, and hybrid deep learning architectures.
 
-The preprocessing pipeline extracted 7,840 building images across four damage categories.
+Methodology
 
-MODEL PERFORMANCE COMPARISON
+The project follows a modular workflow consisting of data preparation, model development, and performance evaluation.
 
-Model                  Dataset       Accuracy   Precision   Recall    Macro F1
+1. Data Preprocessing
 
-CNN                    Imbalanced    70.45%     45.72%      41.06%    38.02%
-CNN                    Balanced      54.04%     61.85%      54.04%    51.26%
+* Processed JSON annotation files and corresponding satellite images.
+* Extracted building regions using polygon coordinates and bounding-box-based cropping.
+* Resized and organized extracted images into four damage categories.
 
-ResNet50               Imbalanced    84.78%     76.13%      78.08%    77.03%
-ResNet50               Balanced      70.58%     70.43%      70.58%    70.00%
+2. Dataset Preparation
 
-Hybrid CNN + ResNet50  Imbalanced    84.78%     75.79%      77.92%    76.61%
-Hybrid CNN + ResNet50  Balanced      72.12%     72.33%      72.12%    71.93%
-The balanced dataset was created through random undersampling to ensure equal representation of all four classes.
+Created two dataset variants for comparative experimentation:
 
-Model Performance
+* Imbalanced Dataset: Preserves the original distribution of damage categories.
+* Balanced Dataset: Uses random undersampling to achieve equal representation across all four classes.
 
-Recorded validation results from previous notebook executions:
+Both datasets were divided into training and validation sets using an 80:20 split.
 
-Model	Dataset	Accuracy	Macro F1
-CNN	Imbalanced	70.45%	38.02%
-CNN	Balanced	54.04%	51.26%
-ResNet50	Imbalanced	84.78%	77.03%
-ResNet50	Balanced	70.58%	70.00%
-Hybrid CNN + ResNet50	Imbalanced	84.78%	76.61%
-Hybrid CNN + ResNet50	Balanced	72.12%	71.93%
+3. Model Development
 
-Key Findings
+Implemented and evaluated three deep learning architectures:
 
-* ResNet50 achieved the strongest overall performance on the imbalanced dataset, with 84.78% validation accuracy and a 77.03% macro F1-score.
-* The Hybrid CNN + ResNet50 architecture achieved the best performance on the balanced dataset, with 72.12% accuracy and a 71.93% macro F1-score.
-* Class balancing improved the macro F1-score across all three architectures, highlighting the importance of addressing class imbalance when evaluating multi-class damage classification tasks.
-* The comparison demonstrates how dataset distribution and model architecture influence classification performance.
+* Custom CNN: A convolutional neural network designed for building image classification.
+* ResNet50: A pretrained residual network leveraging transfer learning.
+* Hybrid CNN + ResNet50: A combined architecture exploring the integration of custom convolutional feature learning with ResNet50.
+
+4. Model Evaluation
+
+Model performance was assessed using:
+
+* Accuracy
+* Precision
+* Recall
+* Macro F1-score
+* Classification Reports
+* Confusion Matrices
+
+Dataset Information
+
+Source: xView2 / xBD-style post-disaster satellite imagery.
+
+Damage Category	Original Samples
+No Damage	5,258
+Minor Damage	845
+Major Damage	1,091
+Destroyed	646
+Total	7,840
+
+The balanced dataset contains 646 samples per category, resulting in 2,584 building images.
+
+Note: The preprocessing pipeline currently processes the first 200 post-disaster annotation files. The raw dataset is not included in this repository.
 
 Technology Stack
 
-Programming: Python
+Category	Technologies
+Programming Language	Python
+Deep Learning	PyTorch, Torchvision
+Image Processing	OpenCV, Shapely
+Data Processing	NumPy, Pandas
+Model Evaluation	Scikit-learn
+Progress Tracking	tqdm
+Development Environment	Jupyter Notebook, Google Colab
 
-Deep Learning: PyTorch, Torchvision
+Repository Structure
 
-Image Processing: OpenCV, Shapely
+Building-Damage-Classification/
+│
+├── 01_dataset_preparation_and_balancing.ipynb
+├── 02_cnn_imbalanced.ipynb
+├── 03_cnn_balanced.ipynb
+├── 04_resnet50_imbalanced.ipynb
+├── 05_resnet50_balanced.ipynb
+├── 06_hybrid_cnn_resnet_imbalanced.ipynb
+├── 07_hybrid_cnn_resnet_balanced.ipynb
+│
+├── requirements.txt
+├── README.md
+├── report/
+└── workflow_diagram/
 
-Data Analysis & Evaluation: NumPy, Pandas, Scikit-learn
+Getting Started
 
-Environment: Jupyter Notebook, Google Colab
+Prerequisites
 
-Repository Structure & Execution
+* Python 3.x
+* Jupyter Notebook or Google Colab
+* PyTorch and Torchvision
+* Required Python dependencies
 
-The project is organized into eight notebooks, covering dataset preparation, balancing, model training, and comparative evaluation.
+Installation
 
-Run the dataset preparation notebook first, followed by the desired model training notebooks.
+Clone the repository:
 
-Note: The raw satellite imagery dataset is not included in the repository. Previously recorded model outputs are retained in the notebooks and have not been independently reproduced.
+git clone YOUR_REPOSITORY_URL
+cd Building-Damage-Classification
+
+Install dependencies:
+
+pip install -r requirements.txt
+
+Launch Jupyter Notebook:
+
+jupyter notebook
+
+Execution Order
+
+1. Run 01_dataset_preparation_and_balancing.ipynb.
+2. Generate the balanced and imbalanced datasets.
+3. Execute the desired model notebooks.
+4. Compare the recorded evaluation results.
+
+Dataset Setup
+
+The project expects an xView2/xBD-style dataset organized as follows:
+
+train/
+├── images/
+└── labels/
+
+The annotation files must be in JSON format, with corresponding satellite images in PNG format.
+
+Environment Note: The notebooks were originally developed in Google Colab and use Google Drive mounting and /content/ directory paths. For local execution, update the relevant paths and remove or replace Google Drive mounting cells.
+
+Results & Evaluation
+
+The experiments compare the performance of three deep learning architectures across balanced and imbalanced datasets.
+
+The evaluation highlights the influence of class distribution on model performance and explores the effectiveness of transfer learning and hybrid architectures for multi-class building damage classification.
+
+Previously recorded notebook outputs include training progress, classification reports, and confusion matrices. These results have not been independently reproduced.
+
+Project Significance
+
+Automated building damage classification can contribute to faster post-disaster infrastructure assessment by reducing the need for entirely manual image inspection.
+
+This project explores the potential of deep learning-based computer vision as a tool for supporting disaster response, infrastructure evaluation, and damage assessment.
+
+Future Scope
+
+* Extend training to the complete xBD dataset.
+* Explore advanced architectures such as Vision Transformers.
+* Improve minority-class recognition through augmentation and class-weighted learning.
+* Investigate building-level damage localization and severity mapping.
+* Develop an interactive interface for visualizing classification predictions.
